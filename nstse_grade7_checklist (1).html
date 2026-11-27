@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSTSE Grade 7 Checklist</title>
+<style>
+:root{--ink:#20243a;--muted:#687086;--line:#e8eaf2;--bg:#fff;--purple:#7657e8;--blue:#3d8bfa;--pink:#f05d9b;--orange:#f29a38;--green:#26a879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(110deg,#fff 0%,#fff7fc 48%,#f4f8ff 100%);padding:25px 5vw 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(22px,3vw,30px)}.sub{color:var(--muted);margin:5px 0 0}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;background:#f0edff;color:#5d43c8}.btn.primary{background:linear-gradient(110deg,var(--purple),var(--pink));color:white}.btn:hover{filter:brightness(.97)}
+main{max-width:1100px;margin:25px auto;padding:0 20px;display:grid;grid-template-columns:245px 1fr;gap:22px}
+aside,.panel{border:1px solid #e7e4fb;border-radius:16px;background:#fff;padding:16px;box-shadow:0 5px 22px rgba(91,73,170,.06)}
+.sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sidehead h2{font-size:15px;margin:0}
+.lists{display:grid;gap:7px}.listbtn{display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:white;padding:10px;border-radius:10px;cursor:pointer;color:var(--ink)}.listbtn.active{background:linear-gradient(100deg,#eee9ff,#fceafa);color:#5b43c8;font-weight:700;border-left:4px solid var(--purple)}.count{font-size:12px;color:var(--muted)}
+.contenthead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.titleinput{font-size:23px;font-weight:750;border:1px solid transparent;border-radius:8px;padding:4px 7px;width:min(100%,500px);color:var(--ink)}.titleinput:focus{outline:2px solid #d9d0ff;border-color:#b8a9ff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{margin:14px 0 17px}.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}.bar{height:9px;background:#f0f1f6;border-radius:20px;overflow:hidden}.barfill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink),var(--orange));transition:width .2s}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.newtask input,.newtask select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}.toolbar input{flex:1;min-width:150px}
+.topiclist{display:grid;gap:9px}.topic{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;border:1px solid #e8e8f5;border-left:4px solid var(--blue);border-radius:12px;padding:11px 12px;background:linear-gradient(100deg,#fff,#fcfbff);transition:box-shadow .15s,border-color .15s}.topic:nth-child(5n+2){border-left-color:var(--pink)}.topic:nth-child(5n+3){border-left-color:var(--orange)}.topic:nth-child(5n+4){border-left-color:var(--green)}.topic:nth-child(5n){border-left-color:var(--teal)}.topic:hover{box-shadow:0 4px 15px rgba(80,75,140,.09)}.topic.done .topicname{text-decoration:line-through;color:#9298a8}.topic input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);cursor:pointer}.topicname{border:1px solid transparent;border-radius:6px;padding:4px 5px;min-width:0;width:100%;font:inherit;color:inherit;background:transparent}.topicname:focus{outline:2px solid #e2dcff;background:#fff}.priority{border:0;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}.high{background:#ffe8ed;color:#c43e62}.medium{background:#fff1d9;color:#a8650b}.low{background:#e5f7ee;color:#187b55}.delete{border:0;background:transparent;color:#a0a5b2;font-size:19px;cursor:pointer;padding:2px 5px}.delete:hover{color:#d34360}
+.newtask{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.newtask input{flex:1;min-width:170px}.empty{color:var(--muted);text-align:center;padding:25px}.foot{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:720px){main{grid-template-columns:1fr;margin-top:15px}aside{order:0}.contenthead{display:block}.actions{margin-top:10px}.topic{grid-template-columns:auto 1fr auto}.topic .delete{grid-column:3}.priority{grid-column:3;grid-row:1}}
+</style>
+</head>
+<body>
+<header><div><h1>Study Checklist <span style="color:var(--purple)">✦</span></h1><p class="sub">NSTSE Grade 7 · Plan it, prioritise it, finish it.</p></div><button class="btn primary" id="addList">＋ New checklist</button></header>
+<main>
+<aside><div class="sidehead"><h2>MY CHECKLISTS</h2><span class="count" id="listCount"></span></div><div class="lists" id="lists"></div></aside>
+<section class="panel">
+<div class="contenthead"><input class="titleinput" id="listTitle" aria-label="Checklist name"><div class="actions"><button class="btn" id="sortBtn">Sort by priority ↓</button><button class="btn" id="deleteList">Delete list</button></div></div>
+<div class="stats"><div class="statline"><span id="progressText">0 of 0 completed</span><span id="percent">0%</span></div><div class="bar"><div class="barfill" id="barfill"></div></div></div>
+<div class="toolbar"><input id="search" placeholder="Search topics…"><select id="filter"><option value="all">All topics</option><option value="open">Not completed</option><option value="done">Completed</option></select><select id="subjectFilter"><option value="all">All subjects</option></select></div>
+<div class="topiclist" id="topics"></div>
+<form class="newtask" id="newTask"><input id="taskName" placeholder="Add a topic or task…" required><select id="taskPriority" aria-label="Priority"><option value="high">High priority</option><option value="medium" selected>Medium priority</option><option value="low">Low priority</option></select><button class="btn primary" type="submit">Add topic</button></form>
+<p class="foot">Your changes are saved in this browser automatically. Rename topics by clicking their text. Click a priority label to cycle High → Medium → Low.</p>
+</section></main>
+<script>
+const seed=[{name:"Mathematics",topics:[]},{name:"Physics",topics:[]},{name:"Chemistry",topics:[]},{name:"Biology",topics:[]},{name:"Critical Thinking",topics:[]}];
+const priorities=["high","medium","low"];const labels={high:"High",medium:"Medium",low:"Low"};
+const makeList=(name,topics=[])=>({id:crypto.randomUUID(),name,items:topics.map(text=>({id:crypto.randomUUID(),text,priority:"high",done:false,subject:name}))});
+let data=JSON.parse(localStorage.getItem("nstse-checklists-v2")||"null");
+if(!data)data=[...seed.map(s=>makeList(s.name,s.topics)),makeList("My own checklist")];
+let active=data[0].id, sorted=true;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("nstse-checklists-v2",JSON.stringify(data))}
+function current(){return data.find(x=>x.id===active)}
+function renderLists(){
+$("lists").innerHTML="";data.forEach(l=>{let b=document.createElement("button");b.className="listbtn"+(l.id===active?" active":"");b.innerHTML=`<span>${esc(l.name)}</span><span class="count">${l.items.filter(x=>x.done).length}/${l.items.length}</span>`;b.onclick=()=>{active=l.id;render()};$("lists").append(b)});
+$("listCount").textContent=data.length+" lists";
+}
+function renderSubjects(){
+let old=$("subjectFilter").value;let names=[...new Set(current().items.map(x=>x.subject||"Custom"))];$("subjectFilter").innerHTML='<option value="all">All subjects</option>'+names.map(n=>`<option>${esc(n)}</option>`).join("");if(names.includes(old))$("subjectFilter").value=old;
+}
+function renderTopics(){
+let l=current(), q=$("search").value.toLowerCase(), filter=$("filter").value, subj=$("subjectFilter").value;
+let items=l.items.filter(x=>(x.text.toLowerCase().includes(q))&&(filter==="all"||(filter==="done"?x.done:!x.done))&&(subj==="all"||(x.subject||"Custom")===subj));
+if(sorted)items.sort((a,b)=>priorities.indexOf(a.priority)-priorities.indexOf(b.priority)||Number(a.done)-Number(b.done));
+$("topics").innerHTML="";
+if(!items.length){$("topics").innerHTML='<div class="empty">No matching topics. Add one below!</div>';return}
+items.forEach(item=>{
+let row=document.createElement("div");row.className="topic"+(item.done?" done":"");
+let cb=document.createElement("input");cb.type="checkbox";cb.checked=item.done;cb.setAttribute("aria-label","Mark completed");cb.onchange=()=>{item.done=cb.checked;save();render()};
+let name=document.createElement("input");name.className="topicname";name.value=item.text;name.setAttribute("aria-label","Edit topic");name.onchange=()=>{item.text=name.value.trim()||item.text;save();render()};
+let p=document.createElement("button");p.className="priority "+item.priority;p.textContent=labels[item.priority];p.title="Change priority";p.onclick=()=>{item.priority=priorities[(priorities.indexOf(item.priority)+1)%3];save();render()};
+let del=document.createElement("button");del.className="delete";del.textContent="×";del.title="Delete topic";del.onclick=()=>{if(confirm("Delete this topic?")){l.items=l.items.filter(x=>x.id!==item.id);save();render()}};
+row.append(cb,name,p,del);$("topics").append(row)
+});
+}
+function render(){
+renderLists();renderSubjects();let l=current();$("listTitle").value=l.name;
+let done=l.items.filter(x=>x.done).length,total=l.items.length,pct=total?Math.round(done/total*100):0;
+$("progressText").textContent=`${done} of ${total} completed`;$("percent").textContent=pct+"%";$("barfill").style.width=pct+"%";renderTopics()
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("addList").onclick=()=>{let name=prompt("Name your new checklist:","New checklist");if(name&&name.trim()){let l=makeList(name.trim());data.push(l);active=l.id;save();render()}};
+$("deleteList").onclick=()=>{if(data.length===1){alert("Keep at least one checklist.");return}if(confirm(`Delete "${current().name}" and all its topics?`)){data=data.filter(x=>x.id!==active);active=data[0].id;save();render()}};
+$("listTitle").onchange=()=>{current().name=$("listTitle").value.trim()||current().name;save();renderLists()};
+$("sortBtn").onclick=()=>{sorted=!sorted;$("sortBtn").textContent=sorted?"Sort by priority ↓":"Manual order";renderTopics()};
+$("newTask").onsubmit=e=>{e.preventDefault();let text=$("taskName").value.trim();if(!text)return;current().items.push({id:crypto.randomUUID(),text,priority:$("taskPriority").value,done:false,subject:"Custom"});$("taskName").value="";save();render()};
+$("search").oninput=renderTopics;$("filter").onchange=renderTopics;$("subjectFilter").onchange=renderTopics;
+render();
+</script></body></html>
